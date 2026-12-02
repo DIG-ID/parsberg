@@ -58,206 +58,41 @@ if ( ! function_exists( 'parsberg_get_font_face_styles' ) ) :
 
 	/**
 	 * Get font face styles.
-	 * Called by functions dig_theme_enqueue_styles() and twentytwentytwo_editor_styles() above.
+	 * Montserrat is self-hosted in assets/fonts/montserrat (no requests to Google servers – GDPR).
+	 * Used on the frontend (inline after theme-styles) and on the login page.
 	 */
 	function parsberg_get_font_face_styles() {
 
-		return "
-			/* cyrillic-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 300;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
-				unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-			}
-			/* cyrillic */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 300;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
-				unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-			}
-			/* vietnamese */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 300;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
-				unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
-			}
-			/* latin-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 300;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
-				unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-			}
-			/* latin */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 300;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
-				unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-			}
-			/* cyrillic-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 400;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
-				unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-			}
-			/* cyrillic */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 400;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
-				unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-			}
-			/* vietnamese */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 400;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
-				unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
-			}
-			/* latin-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 400;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
-				unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-			}
-			/* latin */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 400;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
-				unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-			}
-			/* cyrillic-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 600;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
-				unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-			}
-			/* cyrillic */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 600;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
-				unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-			}
-			/* vietnamese */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 600;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
-				unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
-			}
-			/* latin-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 600;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
-				unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-			}
-			/* latin */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 600;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
-				unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-			}
-			/* cyrillic-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 700;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
-				unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-			}
-			/* cyrillic */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 700;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
-				unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-			}
-			/* vietnamese */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 700;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
-				unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
-			}
-			/* latin-ext */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 700;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
-				unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-			}
-			/* latin */
-			@font-face {
-				font-family: 'Montserrat';
-				font-style: normal;
-				font-weight: 700;
-				font-display: swap;
-				src: url(https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
-				unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-			}
-		";
+		$font_dir = get_theme_file_uri( '/assets/fonts/montserrat/' );
+
+		// Subset => unicode-range. Montserrat is a variable font, so one file covers all weights.
+		$subsets = array(
+			'cyrillic-ext' => 'U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F',
+			'cyrillic'     => 'U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116',
+			'vietnamese'   => 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB',
+			'latin-ext'    => 'U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF',
+			'latin'        => 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+		);
+
+		$css = '';
+		foreach ( $subsets as $subset => $range ) {
+			$css .= "@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 700;font-display:swap;src:url('" . esc_url( $font_dir . 'montserrat-' . $subset . '.woff2' ) . "') format('woff2');unicode-range:" . $range . ";}\n";
+		}
+
+		return $css;
 
 	}
 
 endif;
 
-if ( ! function_exists( 'parsberg_preload_webfonts' ) ) :
+if ( ! function_exists( 'parsberg__preload_webfonts' ) ) :
 
 	/**
-	 * Preloads the main web font to improve performance.
+	 * Preloads the main web font (latin subset) to improve performance.
 	 */
 	function parsberg__preload_webfonts() {
 		?>
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/montserrat/v25/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2" crossorigin>
+		<link rel="preload" as="font" type="font/woff2" href="<?php echo esc_url( get_theme_file_uri( '/assets/fonts/montserrat/montserrat-latin.woff2' ) ); ?>" crossorigin>
 		<?php
 	}
 
@@ -335,9 +170,18 @@ function parsberg_theme_enqueue_styles() {
 
 	wp_enqueue_script( 'jquery' );
 	wp_enqueue_script( 'theme-scripts', get_stylesheet_directory_uri() . '/dist/js/app.js', array( 'jquery' ), $theme_version, false );
-	if ( is_page_template( 'page-templates/page-contact.php' ) || is_admin() ) :
-		wp_enqueue_script( 'google-map-settings', get_stylesheet_directory_uri() . '/assets/js/google-maps.js', array( 'jquery' ), $theme_version, true );
-		wp_enqueue_script( 'google-map-api', 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBAZN5TfX1aWmjodZ4e_6sOcaJV4D59jfo&callback=initMap', array(), $theme_version, true );
+	if ( is_page_template( 'page-templates/page-contact.php' ) ) :
+		// The Google Maps API is NOT enqueued here: google-maps.js loads it only after
+		// Cookiebot consent or a click on "Karte laden" (GDPR).
+		wp_enqueue_script( 'google-map-settings', get_stylesheet_directory_uri() . '/assets/js/google-maps.js', array(), $theme_version, true );
+		wp_localize_script(
+			'google-map-settings',
+			'parsbergMaps',
+			array(
+				'apiUrl'          => 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBAZN5TfX1aWmjodZ4e_6sOcaJV4D59jfo&callback=initMap',
+				'consentCategory' => parsberg_google_consent_category(),
+			)
+		);
 	endif;
 	/*if ( is_page_template( array( 'page-templates/page-home.php', 'page-templates/page-contact.php' ) ) ) :
 		wp_enqueue_script( 'google-map-api', 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDWfZm2mgcrwPZBLQO2YhYFlM2GKqLOZsM', array(), $theme_version, true );
@@ -381,6 +225,72 @@ add_filter( 'post_thumbnail_html', 'parsberg_wrap_post_thumbnail_in_figure', 10,
 
 // Remove <p> from Contact Form 7
 add_filter( 'wpcf7_autop_or_not', '__return_false' );
+
+/**
+ * Cookiebot consent category required for Google services (reCAPTCHA, Google Maps).
+ */
+function parsberg_google_consent_category() {
+	return apply_filters( 'parsberg_google_consent_category', 'marketing' );
+}
+
+/**
+ * Google reCAPTCHA (Contact Form 7) only with Cookiebot consent and only on pages with a form (GDPR).
+ *
+ * CF7 enqueues reCAPTCHA on every page (wp_enqueue_scripts, priority 20) without consent,
+ * so its scripts are always dequeued here. On pages with a form, assets/js/recaptcha-consent.js
+ * loads reCAPTCHA once the visitor has given consent and adds the token on submit;
+ * without consent it shows a notice instead of sending the form.
+ * Forms live in the contact page template (ACF field 'contact_form_shortcode');
+ * a [contact-form-7] shortcode in the post content is also honoured as a fallback.
+ */
+function parsberg_recaptcha_with_consent() {
+	if ( ! wp_script_is( 'wpcf7-recaptcha', 'enqueued' ) ) :
+		return; // reCAPTCHA not active in CF7.
+	endif;
+
+	wp_dequeue_script( 'wpcf7-recaptcha' );
+	wp_dequeue_script( 'google-recaptcha' );
+
+	$post          = get_queried_object();
+	$has_form_page = is_page_template( 'page-templates/page-contact.php' )
+		|| ( $post instanceof WP_Post && ( has_shortcode( $post->post_content, 'contact-form-7' ) || has_shortcode( $post->post_content, 'contact-form' ) ) );
+
+	if ( ! $has_form_page || ! class_exists( 'WPCF7_RECAPTCHA' ) ) :
+		return;
+	endif;
+
+	$theme_version = wp_get_theme()->get( 'Version' );
+	$actions       = apply_filters( 'wpcf7_recaptcha_actions', array( 'contactform' => 'contactform' ) );
+
+	wp_enqueue_script( 'parsberg-recaptcha-consent', get_theme_file_uri( '/assets/js/recaptcha-consent.js' ), array(), $theme_version, true );
+	wp_localize_script(
+		'parsberg-recaptcha-consent',
+		'parsbergRecaptcha',
+		array(
+			'sitekey'         => WPCF7_RECAPTCHA::get_instance()->get_sitekey(),
+			'action'          => isset( $actions['contactform'] ) ? $actions['contactform'] : 'contactform',
+			'consentCategory' => parsberg_google_consent_category(),
+			'notice'          => __( 'Zum Schutz vor Spam nutzt dieses Formular Google reCAPTCHA. Um eine Nachricht zu senden, akzeptieren Sie bitte die Marketing-Cookies.', 'parsberg' ),
+			'button'          => __( 'Cookie-Einstellungen', 'parsberg' ),
+		)
+	);
+}
+
+add_action( 'wp_enqueue_scripts', 'parsberg_recaptcha_with_consent', 21 );
+
+/**
+ * Keep the consent scripts out of WP Rocket's "Delay JavaScript execution":
+ * they must react to the first click (Karte laden / form submit) and do not load anything from Google by themselves.
+ */
+function parsberg_rocket_delay_js_exclusions( $exclusions ) {
+	$exclusions[] = 'parsberg/assets/js/google-maps.js';
+	$exclusions[] = 'parsberg/assets/js/recaptcha-consent.js';
+	$exclusions[] = 'parsbergMaps';
+	$exclusions[] = 'parsbergRecaptcha';
+	return $exclusions;
+}
+
+add_filter( 'rocket_delay_js_exclusions', 'parsberg_rocket_delay_js_exclusions' );
 
 
 /**

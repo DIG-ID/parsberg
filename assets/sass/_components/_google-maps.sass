@@ -8,3 +8,26 @@
 .acf-map
     img
         max-width: inherit !important
+
+// Click-to-load placeholder (GDPR): the map is only loaded with consent, see assets/js/google-maps.js.
+.map-consent
+    @apply relative
+
+    &__placeholder
+        @apply absolute inset-0 flex items-center justify-center bg-bg-color px-8 text-center
+        &[hidden]
+            @apply hidden
+
+    &__content
+        @apply max-w-md
+
+    &__text
+        @apply text-main-green text-sm leading-7 tracking-wider mb-8
+        a
+            @apply underline transition-colors duration-300 hover:text-main-beige
+
+    &__button
+        @apply inline-block text-sm text-center font-normal tracking-widest uppercase py-4 px-16 border border-main-beige text-main-green cursor-pointer transition-all duration-300 ease-in-out hover:bg-main-green hover:border-main-green hover:text-main-beige
+        background-color: transparent
+        &:focus-visible
+            @apply outline outline-2 outline-offset-2 outline-main-green

@@ -54,6 +54,25 @@
         line-height: 16px
         padding-top: 10px
 
+// reCAPTCHA consent notice (GDPR), added by assets/js/recaptcha-consent.js when there is no Cookiebot consent.
+.recaptcha-consent-notice
+  @apply clear-both border border-main-beige p-6 mt-4 mb-2 text-main-beige text-sm leading-7 tracking-wider
+  &[hidden]
+    @apply hidden
+  p
+    @apply mb-4
+  &__button
+    @apply inline-block text-sm text-center font-normal tracking-widest uppercase py-3 px-8 border border-main-beige text-main-beige cursor-pointer transition-all duration-300 ease-in-out hover:bg-main-beige hover:text-main-green
+    background-color: transparent
+  &.is-highlighted
+    animation: recaptcha-consent-pulse 1.2s ease-in-out 2
+
+@keyframes recaptcha-consent-pulse
+  0%, 100%
+    background-color: transparent
+  50%
+    background-color: rgba(203, 168, 132, 0.2)
+
 @media (max-width:1024px)
   .section-form
     .wpcf7

@@ -28,6 +28,7 @@ add_action( 'wp_dashboard_setup', 'disable_default_dashboard_widgets', 999 );
 function theme_login_css() {
 	$theme_version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'admin-login-css', get_theme_file_uri( '/dist/css/admin-login.css' ), array(), $theme_version );
+	wp_add_inline_style( 'admin-login-css', parsberg_get_font_face_styles() ); // Self-hosted Montserrat (no Google Fonts).
 }
 add_action( 'login_enqueue_scripts', 'theme_login_css', 10 );
 
